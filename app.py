@@ -1,19 +1,21 @@
 import streamlit as st
 import pandas as pd
 import pickle
+import os
 
 # ------------------------------------------------------------
 # Load Data
 # ------------------------------------------------------------
 @st.cache_data
 def load_data():
-    recipes = pd.read_csv(r"G:\\New folder\\recipe maker\\data\\archive\\RAW_recipes.csv")
+    data_path = os.path.join("data", "archive", "RAW_recipes.csv")
+    recipes = pd.read_csv(data_path)
     return recipes
 
 @st.cache_data
 def load_ingredient_map():
     try:
-        with open(r"G:\\New folder\\recipe maker\\data\\archive\\ingr_map_fixed.pkl", "rb") as f:
+        with open(os.path.join("data", "archive", "ingr_map_fixed.pkl"), "rb") as f:
             ingr_map = pickle.load(f)
     except Exception as e:
         st.warning(f"⚠️ Could not load ingr_map_fixed.pkl ({e}). Using an empty ingredient map.")
